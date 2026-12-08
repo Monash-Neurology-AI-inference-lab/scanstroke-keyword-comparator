@@ -1,0 +1,128 @@
+# ScanStroke keyword comparator: term list
+# -----------------------------------------------------------------------------
+# Scope: ONLY the nine focal symptoms named in ScanStroke Pass 1 (S1-S9), plus
+# words and abbreviations with the same meaning. Symptoms outside Pass 1
+# (numbness / isolated sensory symptoms, dizziness, vertigo, headache, diplopia,
+# confusion, generic visual loss) are deliberately NOT included, so that the
+# comparison isolates the extraction method and not the symptom definition.
+#
+# Every pattern is a Python regular expression, matched case-insensitively.
+# %NAME% is replaced by the macro of that name before compiling.
+# -----------------------------------------------------------------------------
+version: "0.1.0-draft"
+
+macros:
+  # Laterality as written at triage: left, right, Lt, Rt, L, R, (L), (R), L)
+  LAT: '(?<![a-z0-9/])\(?(?:left|right|lt|rt|l|r)\)?\.?(?![a-z0-9])'
+  ARM: '(?:arm|upper\s+limb|u/?l|hand|grip)(?![a-z])'
+  LEG: '(?:leg|lower\s+limb|l/l|foot)(?![a-z])'
+  # weakness words that FOLLOW the body part ("arm weakness", "arm drift")
+  WEAK_POST: '(?:weak\w*|paresis|paralys\w+|paralyz\w+|plegi\w+|heav(?:y|iness)|drift\w*|droop\w*|power\s+(?:loss|reduced|decreased|down)|strength\s+(?:loss|reduced|decreased))'
+  # weakness words that PRECEDE the body part ("weakness in left arm")
+  WEAK_PRE: '(?:weak\w*|paresis|paralys\w+|paralyz\w+|heav(?:y|iness)|(?:reduced|decreased|loss\s+of|lost)\s+(?:power|strength))'
+  LINK: '(?:\s+(?:of|in|to|on|down)){0,1}(?:\s+(?:the|his|her|their)){0,1}'
+  COPULA: '(?:(?:is|was|feels?|feeling|felt|became|gone)\s+){0,1}'
+
+categories:
+  S1:
+    label: "Facial droop or asymmetry"
+    patterns:
+      - '\bdroop\w*'
+      - '\b(?:facial|face|mouth|lips?|smile)\s+%COPULA%(?:asymmetr\w+|weak\w*|palsy|sag\w*|deviat\w+|uneven|lopsided|crooked)'
+      - '\b(?:asymmetr\w+|weak\w*|sagging|uneven|lopsided|crooked)%LINK%(?:\s+%LAT%)?(?:\s+side\s+of)?(?:\s+(?:the|his|her))?\s+(?:face|facial|mouth|smile|lips?)\b'
+      - '\bfacial\s+(?:nerve\s+)?palsy\b'
+  S2:
+    label: "Dysarthria or slurred speech"
+    patterns:
+      - '\bslur\w*'
+      - '\bdysarthri\w+'
+  S3:
+    label: "Dysphasia or aphasia"
+    patterns:
+      - '\b(?:a|dys)phasi\w+'
+      - '\bword[\s-]*finding\b'
+      - '\b(?:expressive|receptive)\s+(?:speech\s+|language\s+)?(?:difficult\w+|deficit\w*|problem\w*)'
+      - '\b(?:garbled|jumbled|incoherent|incomprehensible|nonsensical|muddled|confused)\s+(?:speech|words)\b'
+      - '\bspeech\s+%COPULA%(?:garbled|jumbled|incoherent|incomprehensible|nonsensical|muddled)'
+      - '\bspeech\s+(?:difficult\w+|disturbance|deficit\w*|impairment|problem\w*|arrest)\b'
+      - '\b(?:difficult\w+|trouble|problem\w*)\s+with\s+(?:(?:his|her|their)\s+)?speech\b'
+      # "difficulty speaking in full sentences" is breathlessness, so it is excluded
+      - '\b(?:unable|inability|difficult\w+|trouble|struggl\w+)\s+(?:to\s+|with\s+)?(?:speak\w*|talk\w*|find\w*\s+(?:the\s+)?words|get\w*\s+(?:the\s+)?words\s+out)\b(?!\s+(?:in\s+)?(?:full\s+|short\s+|whole\s+|complete\s+)?sentences)'
+      - "\\b(?:can'?t|cannot|can\\s+not|not\\s+able\\s+to)\\s+(?:speak|talk|find\\s+(?:the\\s+)?words|get\\s+(?:the\\s+)?words\\s+out)\\b(?!\\s+(?:in\\s+)?(?:full\\s+|short\\s+|whole\\s+|complete\\s+)?sentences)"
+      - '\b(?:mixing|mixed|muddling|muddled)\s+(?:up\s+)?(?:(?:his|her|their)\s+)?words\b'
+      - '\bwrong\s+words\b'
+  S4:
+    label: "Unilateral arm weakness"
+    patterns:
+      - '(?:%LAT%\s*)?\b%ARM%\s+%COPULA%%WEAK_POST%'
+      - '\b%WEAK_PRE%%LINK%(?:\s+%LAT%)?\s*\b%ARM%'
+      - '\b[lr]ul\s+%COPULA%%WEAK_POST%'
+      - '\b%WEAK_PRE%%LINK%\s+[lr]ul\b'
+      - '\bpronator\s+drift\b'
+      - "\\b(?:unable|can'?t|cannot|not\\s+able)\\s+(?:to\\s+)?(?:lift|raise|move|use|grip\\s+with)(?:\\s+(?:the|his|her|their))?(?:\\s+%LAT%)?\\s*\\b%ARM%"
+  S5:
+    label: "Unilateral leg weakness"
+    patterns:
+      - '(?:%LAT%\s*)?\b%LEG%\s+%COPULA%%WEAK_POST%'
+      - '\b%WEAK_PRE%%LINK%(?:\s+%LAT%)?\s*\b%LEG%'
+      - '\b[lr]ll\s+%COPULA%%WEAK_POST%'
+      - '\b%WEAK_PRE%%LINK%\s+[lr]ll\b'
+      - '\bdragg?ing(?:\s+(?:the|his|her|their))?(?:\s+%LAT%)?\s*\b%LEG%'
+      - '\b%LEG%\s+%COPULA%dragg?ing\b'
+      - '\bfoot\s+drop\b'
+      - "\\b(?:unable|can'?t|cannot|not\\s+able)\\s+(?:to\\s+)?(?:lift|raise|move)(?:\\s+(?:the|his|her|their))?(?:\\s+%LAT%)?\\s*\\b%LEG%"
+  S4_S5:
+    label: "One-sided weakness, limb not specified (arm and/or leg)"
+    patterns:
+      - '\bhemi[\s-]?(?:paresis|plegi\w+|paretic)'
+      - '(?:%LAT%\s*)?\b%ARM%\s*(?:and|or|/|&|\+)\s*%LEG%\s+%COPULA%%WEAK_POST%'
+      - '\b%WEAK_PRE%%LINK%(?:\s+%LAT%)?\s*\b%ARM%\s*(?:and|or|/|&|\+)\s*%LEG%'
+      - '%LAT%[\s-]*(?:sided?|hand\s+side)(?:\s+(?:body|limb|limbs))?\s+%COPULA%%WEAK_POST%'
+      - '\b%WEAK_PRE%%LINK%\s+%LAT%[\s-]*(?:sided?|hand\s+side)\b'
+      - '%LAT%\s*limbs?\s+%COPULA%%WEAK_POST%'
+      - '\b(?:unilateral|one[\s-]sided|focal)\s+(?:limb\s+)?weak\w*'
+  S6:
+    label: "Hemianopia, visual field loss or blind spot"
+    patterns:
+      - '\bhemianop\w+'
+      - '\bquadrantanop\w+'
+      - '\b(?:visual\s+)?fields?\s+(?:loss|defect\w*|deficit\w*|cut)\b'
+      - '\bloss\s+of\s+(?:(?:left|right|half|part|peripheral)\s+)*(?:visual\s+)?fields?\b'
+      - '\b(?:peripheral|half|partial)\s+(?:vision|visual)\s+loss\b'
+      - '\bloss\s+of\s+(?:left|right|half|peripheral)(?:\s+sided?)?\s+vision\b'
+      - '\bblind\s+spot\w*'
+      - '\bscotoma\w*'
+      - "\\b(?:unable\\s+to|can'?t|cannot)\\s+see\\s+(?:on|to|out\\s+of)\\s+(?:the\\s+|his\\s+|her\\s+)?(?:left|right|one)\\s+side\\b"
+  S7:
+    label: "Visual or tactile neglect"
+    patterns:
+      - '(?:\b(?:visual|tactile|sensory|spatial|hemi|hemispatial|unilateral)|%LAT%)[\s-]*(?:sided?\s+)?(?:neglect|inattention|extinction)\b'
+      - '\bneglect\w*%LINK%\s+%LAT%'
+      - '\bignor\w+\s+(?:the\s+|his\s+|her\s+)?%LAT%\s+side\b'
+  S8:
+    label: "Apraxia"
+    patterns:
+      - '\b(?:a|dys)praxi\w+'
+  S9:
+    label: "Ataxia, unsteady gait or gait disturbance"
+    patterns:
+      - '\batax\w+'
+      - '\bunstead\w+'
+      - '\bgait\s+%COPULA%(?:disturb\w+|abnormal\w*|impair\w+|instability|unstable|difficult\w+|problem\w*|chang\w+|altered)'
+      - '\b(?:abnormal|wide[\s-]*based|broad[\s-]*based|altered|impaired|unstable)\s+gait\b'
+      - '\bstagger\w*'
+      - '\bveer\w*'
+      - '\blean\w*\s+(?:to|towards?|over\s+to)\s+(?:the\s+|one\s+|his\s+|her\s+)?(?:%LAT%|side)'
+      - '\bfall\w*\s+(?:to|towards?)\s+(?:the\s+|one\s+|his\s+|her\s+)?(?:%LAT%|side)'
+      - '\b(?:off|poor|loss\s+of|lost|impaired|reduced)\s+(?:(?:his|her|their)\s+)?balance\b'
+      - '\bbalance\s+(?:problem\w*|issue\w*|difficult\w+|disturbance|impair\w+|loss)\b'
+      - '\bdysmetri\w+'
+      - '\b(?:in|un)coordinat\w+'
+      - "\\b(?:unable\\s+to|can'?t|cannot)\\s+walk\\s+(?:straight|in\\s+a\\s+straight\\s+line)\\b"
+  FAST_POS:
+    label: "Stroke screen recorded as positive (shorthand for S1/S2-S3/S4)"
+    # OPEN DECISION (see README): this is a shorthand, not a symptom word.
+    # Controlled by include_fast_positive in config.yaml.
+    optional: true
+    patterns:
+      - '\b(?:be[\s-]?)?fast\s*(?:test\s+|screen\s+)?(?:\+\s?ve|positive|pos(?![a-z])|\+(?![a-z0-9]))'

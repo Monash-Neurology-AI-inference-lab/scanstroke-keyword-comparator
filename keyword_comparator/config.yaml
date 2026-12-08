@@ -1,0 +1,15 @@
+# Frozen run configuration for the keyword comparator.
+# A note is keyword-positive if at least one term match in an included category
+# is not modified by any of the excluding context categories below.
+
+# ConText categories that make a match NOT count
+excluding_modifiers: [NEGATED_EXISTENCE, FAMILY, NOT_UNILATERAL]
+# Recorded but not excluding (Pass 1 does not exclude on onset, timing or certainty)
+recorded_modifiers: [HISTORICAL, HYPOTHETICAL, POSSIBLE_EXISTENCE]
+
+# Scope of a context trigger. null = ConText default (to the end of the sentence
+# or a terminating trigger). An integer limits scope to that many tokens.
+max_scope: null
+
+# Count "FAST +ve" / "FAST positive" as keyword-positive (see README, open decisions)
+include_fast_positive: true

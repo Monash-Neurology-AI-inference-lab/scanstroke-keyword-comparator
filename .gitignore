@@ -1,0 +1,10 @@
+# Never commit notes, extracts or outputs: this repository is public.
+data/
+*.csv
+*.xlsx
+*.parquet
+*.manifest.json
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

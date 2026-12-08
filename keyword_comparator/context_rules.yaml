@@ -1,0 +1,57 @@
+# Negation and context rules
+# -----------------------------------------------------------------------------
+# Base: the default ConText rule set shipped with medspaCy (pinned version in
+# requirements.txt), which implements the published NegEx / ConText algorithms
+# (Chapman et al. 2001; Harkema et al. 2009; Eyre et al. 2021).
+# Every departure from that default is listed here, with its reason.
+# -----------------------------------------------------------------------------
+
+# Default rules REMOVED (matched on literal + direction)
+remove:
+  - {literal: "resolved", direction: FORWARD,
+     reason: "Pass 1 does not exclude a symptom because it has resolved."}
+  - {literal: "now resolved", direction: BACKWARD,
+     reason: "As above."}
+  - {literal: "no longer present", direction: BACKWARD,
+     reason: "As above."}
+  - {literal: "decline", direction: FORWARD,
+     reason: "At triage 'decline' usually means functional or cognitive decline, not refusal."}
+  - {literal: "free", direction: BACKWARD,
+     reason: "'pain free' after a symptom would negate the symptom."}
+
+# Rules ADDED: Australian triage shorthand that the default set lacks
+add:
+  - {literal: "nil", category: NEGATED_EXISTENCE, direction: FORWARD,
+     pattern: [{LOWER: "nil"}, {LOWER: {IN: ["obvious", "new", "other", "reported", "noted", "apparent", "signs", "sign", "evidence", "hx", "history"]}, OP: "?"}, {LOWER: "of", OP: "?"}]}
+  - {literal: "no obvious", category: NEGATED_EXISTENCE, direction: FORWARD,
+     pattern: [{LOWER: "no"}, {LOWER: {IN: ["obvious", "reported", "noted", "apparent", "focal"]}}]}
+  - {literal: "-ve for", category: NEGATED_EXISTENCE, direction: FORWARD,
+     pattern: [{LOWER: "-ve"}, {LOWER: "for"}]}
+  - {literal: "w/o", category: NEGATED_EXISTENCE, direction: FORWARD}
+  # Postfix negation: "FAST -ve", "arm drift neg", "weakness absent"
+  - {literal: "-ve (backward)", category: NEGATED_EXISTENCE, direction: BACKWARD, max_scope: 2,
+     pattern: [{LOWER: {IN: [":", "-", "="]}, OP: "?"}, {LOWER: {IN: ["-ve", "neg", "negative", "absent", "none"]}}]}
+  # "nil" is a prefix negation unless it follows a colon, dash or equals sign
+  # ("facial droop: nil"), where it negates what came before
+  - {literal: ": nil", category: NEGATED_EXISTENCE, direction: BACKWARD, max_scope: 2,
+     pattern: [{LOWER: {IN: [":", "-", "="]}}, {LOWER: "nil"}]}
+
+  # Negation scope ends at a statement of the presenting problem
+  - {literal: "nil c/o", category: NEGATED_EXISTENCE, direction: FORWARD}
+  - {literal: "no c/o", category: NEGATED_EXISTENCE, direction: FORWARD}
+  - {literal: "c/o", category: NEGATED_EXISTENCE, direction: TERMINATE}
+  - {literal: "p/w", category: NEGATED_EXISTENCE, direction: TERMINATE}
+  - {literal: "has", category: NEGATED_EXISTENCE, direction: TERMINATE,
+     pattern: [{LOWER: {IN: ["+ve", "positive", "has", "having", "reports", "reporting", "states", "stating", "noticed", "developed", "now", "today"]}}]}
+  - {literal: "complains of", category: NEGATED_EXISTENCE, direction: TERMINATE,
+     pattern: [{LOWER: {IN: ["complains", "complaining", "complained", "presents", "presenting", "presented"]}}, {LOWER: {IN: ["of", "with"]}}]}
+
+  # Bilateral / generalised weakness is not unilateral limb weakness (S4, S5)
+  - {literal: "bilateral", category: NOT_UNILATERAL, direction: FORWARD, max_scope: 3,
+     allowed_types: ["S4", "S5", "S4_S5"],
+     pattern: [{LOWER: {IN: ["bilateral", "bilat", "bilaterally", "both", "generalised", "generalized", "global"]}}]}
+  - {literal: "b/l", category: NOT_UNILATERAL, direction: FORWARD, max_scope: 3,
+     allowed_types: ["S4", "S5", "S4_S5"]}
+  - {literal: "bilaterally (backward)", category: NOT_UNILATERAL, direction: BACKWARD, max_scope: 2,
+     allowed_types: ["S4", "S5", "S4_S5"],
+     pattern: [{LOWER: {IN: ["bilaterally", "bilateral", "bilat"]}}]}
