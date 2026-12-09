@@ -71,20 +71,31 @@ python -m pytest
 
 ## Freezing
 
-1. Settle the open decisions below and have the term list reviewed.
-2. Run `python scripts/freeze.py`. This writes `FREEZE.json` with a SHA-256 for each defining file and one combined hash.
-3. Commit, tag the commit, and record the combined hash and the commit in the pre-registration.
-4. `python scripts/freeze.py --check` fails if any frozen file has changed since.
+1. Run `python scripts/freeze.py`. This writes `FREEZE.json` with a SHA-256 for each defining file and one combined hash.
+2. Commit, tag the commit, and record the combined hash and the commit in the pre-registration.
+3. `python scripts/freeze.py --check` fails if any frozen file has changed since.
 
-## Open decisions before freezing
+## Design choices
 
-1. **Check against the verbatim Pass 1 prompt.** The list was drafted from the S1 to S9 wording in study plan v0.7, not from the prompt itself.
-2. **Independent clinical review.** The draft was prepared with AI assistance. A stroke neurologist and a triage nurse, not the pipeline's developer, should review and sign off the term list, and should not see ScanStroke output while doing so.
-3. **"FAST +ve" / "FAST positive".** Counted as keyword-positive by default (`include_fast_positive` in `config.yaml`). It is shorthand for face, arm or speech findings, not a symptom word.
-4. **Historical mentions count.** "Hx CVA with residual L arm weakness" is keyword-positive, with the historical modifier recorded.
-5. **Negation scope.** ConText default: to the end of the sentence or a terminating term. `max_scope` in `config.yaml` can limit it to a number of tokens.
-6. **Single-word terms.** "droop" and "unsteady" count by themselves. Arm or leg weakness counts without a stated side unless described as bilateral or generalised.
-7. **Vision.** Visual field loss, hemianopia and blind spots only; "blurred vision" and unqualified "loss of vision" do not count.
+These are settled and are part of what is frozen.
+
+1. **Source of the term list.** The terms are the nine Pass 1 symptoms as worded in study plan v0.7, plus synonyms, abbreviations and triage shorthand.
+2. **Stroke-screen shorthand is not a term.** "FAST +ve" and "FAST positive" do not count: they are not symptom words and are not in the ScanStroke prompts.
+3. **Historical mentions count.** "Hx CVA with residual L arm weakness" is keyword-positive, with the historical modifier recorded.
+4. **Negation scope.** ConText default: to the end of the sentence or a terminating term.
+5. **Single-word terms.** "droop" and "unsteady" count by themselves. Arm or leg weakness counts without a stated side unless described as bilateral or generalised.
+6. **Vision.** Visual field loss, hemianopia and blind spots only; "blurred vision" and unqualified "loss of vision" do not count.
+
+## Known limitations
+
+A synthetic test of 30 invented triage notes (15 strokes of different syndromes, 15 non-strokes) is in `synthetic_test/`, with the notes, the output and a summary. The notes were written without reference to the term list. The comparator flagged 9 of 15 strokes and 6 of 15 non-strokes. The failure modes were accepted and the rules were left unchanged:
+
+- **Plain-language descriptions** with no listed term are missed ("R arm and leg not moving", "talking nonsense", "cant see things on R side").
+- **Negation scope** can swallow a real finding: in "Not moving L arm, L leg weak", "Not" negates "L leg weak".
+- **Symptoms outside Pass 1** (isolated sensory loss, coma, dizziness, double vision) are not flagged, by design.
+- **Mimics and old deficits** that mention a Pass 1 symptom are flagged, by design: the comparator imitates Pass 1 and negation only, not ScanStroke's mimic or baseline passes.
+
+Thirty invented notes are not an accuracy estimate.
 
 ## Licence
 

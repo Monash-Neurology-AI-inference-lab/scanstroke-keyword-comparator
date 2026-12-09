@@ -1,0 +1,31 @@
+presentation_id,keyword_flag,categories,kw_S1,kw_S2,kw_S3,kw_S4,kw_S5,kw_S4_S5,kw_S6,kw_S7,kw_S8,kw_S9,n_matches,n_counted,matches_json
+S01,0,,0,0,0,0,0,0,0,0,0,0,0,0,[]
+S02,1,S1;S2;S4_S5;S7,1,1,0,0,0,1,0,1,0,0,4,4,"[{""category"": ""S4_S5"", ""text"": ""L sided weakness"", ""start"": 17, ""end"": 33, ""modifiers"": [], ""counted"": true}, {""category"": ""S1"", ""text"": ""droop"", ""start"": 45, ""end"": 50, ""modifiers"": [], ""counted"": true}, {""category"": ""S2"", ""text"": ""slurred"", ""start"": 83, ""end"": 90, ""modifiers"": [], ""counted"": true}, {""category"": ""S7"", ""text"": ""Ignoring L side"", ""start"": 92, ""end"": 107, ""modifiers"": [], ""counted"": true}]"
+S03,1,S5;S4_S5,0,0,0,0,1,1,0,0,0,0,2,2,"[{""category"": ""S4_S5"", ""text"": ""heaviness R arm and leg"", ""start"": 22, ""end"": 45, ""modifiers"": [], ""counted"": true}, {""category"": ""S5"", ""text"": ""dragging R foot"", ""start"": 47, ""end"": 62, ""modifiers"": [], ""counted"": true}]"
+S04,0,,0,0,0,0,0,0,0,0,0,0,0,0,[]
+S05,0,,0,0,0,0,0,0,0,0,0,0,0,0,[]
+S06,1,S1;S3,1,0,1,0,0,0,0,0,0,0,2,2,"[{""category"": ""S3"", ""text"": ""difficulty getting words out"", ""start"": 11, ""end"": 39, ""modifiers"": [], ""counted"": true}, {""category"": ""S1"", ""text"": ""drooping"", ""start"": 137, ""end"": 145, ""modifiers"": [], ""counted"": true}]"
+S07,0,,0,0,0,0,0,0,0,0,0,0,0,0,[]
+S08,1,S2;S9,0,1,0,0,0,0,0,0,0,1,2,2,"[{""category"": ""S9"", ""text"": ""falls to L"", ""start"": 61, ""end"": 71, ""modifiers"": [], ""counted"": true}, {""category"": ""S2"", ""text"": ""Slurring"", ""start"": 115, ""end"": 123, ""modifiers"": [], ""counted"": true}]"
+S09,1,S9,0,0,0,0,0,0,0,0,0,1,1,1,"[{""category"": ""S9"", ""text"": ""Veering"", ""start"": 131, ""end"": 138, ""modifiers"": [], ""counted"": true}]"
+S10,0,,0,0,0,0,0,0,0,0,0,0,0,0,[]
+S11,0,,0,0,0,0,0,0,0,0,0,0,1,0,"[{""category"": ""S5"", ""text"": ""L leg weak"", ""start"": 100, ""end"": 110, ""modifiers"": [""NEGATED_EXISTENCE""], ""counted"": false}]"
+S12,1,S3;S4,0,0,1,1,0,0,0,0,0,0,2,2,"[{""category"": ""S4"", ""text"": ""R arm weakness"", ""start"": 15, ""end"": 29, ""modifiers"": [], ""counted"": true}, {""category"": ""S3"", ""text"": ""jumbled speech"", ""start"": 34, ""end"": 48, ""modifiers"": [], ""counted"": true}]"
+S13,1,S5,0,0,0,0,1,0,0,0,0,0,1,1,"[{""category"": ""S5"", ""text"": ""weakness L leg"", ""start"": 11, ""end"": 25, ""modifiers"": [], ""counted"": true}]"
+S14,1,S1;S2,1,1,0,0,0,0,0,0,0,0,2,2,"[{""category"": ""S2"", ""text"": ""slurry"", ""start"": 31, ""end"": 37, ""modifiers"": [], ""counted"": true}, {""category"": ""S1"", ""text"": ""facial asymmetry"", ""start"": 97, ""end"": 113, ""modifiers"": [], ""counted"": true}]"
+S15,1,S9,0,0,0,0,0,0,0,0,0,1,2,2,"[{""category"": ""S9"", ""text"": ""Unsteady"", ""start"": 41, ""end"": 49, ""modifiers"": [], ""counted"": true}, {""category"": ""S9"", ""text"": ""leaning to R"", ""start"": 97, ""end"": 109, ""modifiers"": [], ""counted"": true}]"
+N01,0,,0,0,0,0,0,0,0,0,0,0,1,0,"[{""category"": ""S1"", ""text"": ""droop"", ""start"": 92, ""end"": 97, ""modifiers"": [""NEGATED_EXISTENCE""], ""counted"": false}]"
+N02,1,S2,0,1,0,0,0,0,0,0,0,0,1,1,"[{""category"": ""S2"", ""text"": ""slurring"", ""start"": 40, ""end"": 48, ""modifiers"": [], ""counted"": true}]"
+N03,1,S1,1,0,0,0,0,0,0,0,0,0,1,1,"[{""category"": ""S1"", ""text"": ""droop"", ""start"": 29, ""end"": 34, ""modifiers"": [], ""counted"": true}]"
+N04,1,S4,0,0,0,1,0,0,0,0,0,0,1,1,"[{""category"": ""S4"", ""text"": ""R arm weak"", ""start"": 79, ""end"": 89, ""modifiers"": [], ""counted"": true}]"
+N05,0,,0,0,0,0,0,0,0,0,0,0,0,0,[]
+N06,0,,0,0,0,0,0,0,0,0,0,0,1,0,"[{""category"": ""S3"", ""text"": ""speech disturbance"", ""start"": 139, ""end"": 157, ""modifiers"": [""NEGATED_EXISTENCE""], ""counted"": false}]"
+N07,1,S2;S9,0,1,0,0,0,0,0,0,0,1,2,2,"[{""category"": ""S2"", ""text"": ""slurred"", ""start"": 25, ""end"": 32, ""modifiers"": [], ""counted"": true}, {""category"": ""S9"", ""text"": ""unsteady"", ""start"": 41, ""end"": 49, ""modifiers"": [], ""counted"": true}]"
+N08,1,S4_S5,0,0,0,0,0,1,0,0,0,0,1,1,"[{""category"": ""S4_S5"", ""text"": ""L sided weakness"", ""start"": 137, ""end"": 153, ""modifiers"": [""HISTORICAL""], ""counted"": true}]"
+N09,0,,0,0,0,0,0,0,0,0,0,0,0,0,[]
+N10,0,,0,0,0,0,0,0,0,0,0,0,0,0,[]
+N11,0,,0,0,0,0,0,0,0,0,0,0,0,0,[]
+N12,1,S4,0,0,0,1,0,0,0,0,0,0,1,1,"[{""category"": ""S4"", ""text"": ""weakness of grip"", ""start"": 19, ""end"": 35, ""modifiers"": [], ""counted"": true}]"
+N13,0,,0,0,0,0,0,0,0,0,0,0,1,0,"[{""category"": ""S3"", ""text"": ""speech deficit"", ""start"": 152, ""end"": 166, ""modifiers"": [""NEGATED_EXISTENCE""], ""counted"": false}]"
+N14,0,,0,0,0,0,0,0,0,0,0,0,0,0,[]
+N15,0,,0,0,0,0,0,0,0,0,0,0,0,0,[]

@@ -1,0 +1,67 @@
+{
+  "tool": "scanstroke-keyword-comparator",
+  "run_started_utc": "2026-12-09T00:04:46+00:00",
+  "combined_hash": "ae2bacb19d967d09cc9836f939f0d6b931727661e370933a1ed18901550c43a5",
+  "file_hashes": {
+    "keyword_comparator/terms.yaml": "dbb781fcd47b3bf3f3a2efefc9a73d2f2531eb99839ab0c0bed540c35c61d1e8",
+    "keyword_comparator/context_rules.yaml": "6fd4cbc15696b55cb7bb4b874469fc29efc35ab72a74e7d1383d085c99010053",
+    "keyword_comparator/config.yaml": "397582e9d10a8032a324351a83d75b880412c6d9bcf903c4e88480e2f504b4a4",
+    "keyword_comparator/matcher.py": "39339ac7e270fa30c08f593a2488fff470e9c1b621a4ae63dacc205d2140f6b1",
+    "keyword_comparator/cli.py": "952fcc973fdc5a086f9fc2fe8af16ef5479f3c1cd915964fa48bd095f77a88fa",
+    "keyword_comparator/hashing.py": "7c15f6e4eaa41f28988a38d35ece72e40366dfd34cd89082347a17eabec2a7cf",
+    "keyword_comparator/__init__.py": "420ef8a8674e1d607d84b46bfe47bb96c46b95373df544a63c7125044043124f",
+    "keyword_comparator/__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+    "requirements.txt": "9496f35bfb77a09409fe2f5940e2246902e9a5ce6e107d4049deadd3da90f68a"
+  },
+  "versions": {
+    "python": "3.13.18",
+    "medspacy": "1.3.1",
+    "spacy": "3.8.18",
+    "PyRuSH": "1.0.13",
+    "PyYAML": "6.0.3"
+  },
+  "context_rules": {
+    "medspacy_default": 102,
+    "removed": 5,
+    "added": 15
+  },
+  "config": {
+    "excluding_modifiers": [
+      "NEGATED_EXISTENCE",
+      "FAMILY",
+      "NOT_UNILATERAL"
+    ],
+    "recorded_modifiers": [
+      "HISTORICAL",
+      "HYPOTHETICAL",
+      "POSSIBLE_EXISTENCE"
+    ],
+    "max_scope": null
+  },
+  "input": {
+    "file": "synthetic_notes.csv",
+    "sha256": "32de8e89792176c491aad714906dee5670e8cbbf6860fa93be792015de282bfc",
+    "rows": 30,
+    "empty_notes": 0
+  },
+  "output": {
+    "file": "keyword_flags.csv",
+    "sha256": "7e93b2bd3c3060541e4a428f5ec3d79265d2424b7dd94bec6e41908a3b40776f",
+    "spans_written": true
+  },
+  "counts": {
+    "keyword_positive": 15,
+    "by_category": {
+      "S1": 4,
+      "S2": 5,
+      "S3": 2,
+      "S4": 3,
+      "S5": 2,
+      "S4_S5": 3,
+      "S6": 0,
+      "S7": 1,
+      "S8": 0,
+      "S9": 4
+    }
+  }
+}

@@ -29,7 +29,6 @@ POSITIVE = [
     ("dyspraxia noted by family", {"S8"}),
     ("expressive dysphasia since 1000", {"S3"}),
     ("dysarthric, ataxic gait", {"S2", "S9"}),
-    ("FAST +ve, BSL 5.6", {"FAST_POS"}),
     ("nil headache, has slurred speech", {"S2"}),
     ("nil LOC p/w R leg weakness", {"S5"}),
     # Pass 1 keeps long-standing deficits; Pass 2 (mimic) removes them, so the
@@ -42,6 +41,7 @@ NEGATIVE = [
     "Chest pain. Denies weakness, slurred speech or facial droop.",
     "No facial droop, slurred speech, arm or leg weakness",
     "FAST -ve. Dizzy.",
+    "FAST +ve, BSL 5.6",                 # shorthand, not a Pass 1 symptom word
     "arm drift -ve",
     "nil c/o weakness or slurred speech",
     "b/l arm weakness",

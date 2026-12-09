@@ -62,7 +62,7 @@ def _load_yaml(path: Path) -> dict:
         return yaml.safe_load(fh)
 
 
-def compile_terms(terms: dict, include_fast_positive: bool) -> list[tuple[str, re.Pattern]]:
+def compile_terms(terms: dict) -> list[tuple[str, re.Pattern]]:
     macros = terms.get("macros", {})
 
     def expand(pattern: str) -> str:
@@ -79,8 +79,6 @@ def compile_terms(terms: dict, include_fast_positive: bool) -> list[tuple[str, r
 
     compiled = []
     for category, spec in terms["categories"].items():
-        if category == "FAST_POS" and not include_fast_positive:
-            continue
         for raw in spec["patterns"]:
             compiled.append((category, re.compile(expand(raw), re.IGNORECASE)))
     return compiled
@@ -93,9 +91,8 @@ class KeywordComparator:
         self.context_spec = _load_yaml(context_file)
         self.config = _load_yaml(config_file)
         self.excluding = set(self.config["excluding_modifiers"])
-        self.patterns = compile_terms(self.terms, bool(self.config.get("include_fast_positive", True)))
-        self.categories = [c for c in self.terms["categories"]
-                           if c != "FAST_POS" or self.config.get("include_fast_positive", True)]
+        self.patterns = compile_terms(self.terms)
+        self.categories = list(self.terms["categories"])
         self.nlp = self._build_nlp()
 
     # ------------------------------------------------------------------ nlp

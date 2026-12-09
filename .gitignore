@@ -8,3 +8,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
+
+# Exception: the synthetic test set (invented notes, no patient data)
+!synthetic_test/*.csv
+!synthetic_test/*.manifest.json
