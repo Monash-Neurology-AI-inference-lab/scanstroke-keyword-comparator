@@ -1,6 +1,6 @@
 # ScanStroke keyword comparator
 
-**Status: DRAFT, not frozen.** Nothing here is final until `FREEZE.json` exists and its hash is recorded in the study pre-registration.
+**Status: FROZEN, version 1.0.0** (2026-12-11). Combined SHA-256 `53badef33c402e4724e1c6c5aea06c35f058d292320436c5844d9dceec8a8887` (see `FREEZE.json`). No changes to the frozen files are allowed; `python scripts/freeze.py --check` confirms a copy matches.
 
 A rule-based baseline for the ScanStroke Monash study. It reads a free-text ED triage note and says whether the note mentions any of the nine focal stroke symptoms that ScanStroke's Pass 1 looks for. The study uses it to ask whether the language-model pipeline adds anything beyond keyword extraction from the same notes.
 

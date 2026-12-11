@@ -1,7 +1,7 @@
 {
   "tool": "scanstroke-keyword-comparator",
-  "run_started_utc": "2026-12-09T00:04:46+00:00",
-  "combined_hash": "ae2bacb19d967d09cc9836f939f0d6b931727661e370933a1ed18901550c43a5",
+  "run_started_utc": "2026-12-11T03:53:03+00:00",
+  "combined_hash": "53badef33c402e4724e1c6c5aea06c35f058d292320436c5844d9dceec8a8887",
   "file_hashes": {
     "keyword_comparator/terms.yaml": "dbb781fcd47b3bf3f3a2efefc9a73d2f2531eb99839ab0c0bed540c35c61d1e8",
     "keyword_comparator/context_rules.yaml": "6fd4cbc15696b55cb7bb4b874469fc29efc35ab72a74e7d1383d085c99010053",
@@ -9,7 +9,7 @@
     "keyword_comparator/matcher.py": "39339ac7e270fa30c08f593a2488fff470e9c1b621a4ae63dacc205d2140f6b1",
     "keyword_comparator/cli.py": "952fcc973fdc5a086f9fc2fe8af16ef5479f3c1cd915964fa48bd095f77a88fa",
     "keyword_comparator/hashing.py": "7c15f6e4eaa41f28988a38d35ece72e40366dfd34cd89082347a17eabec2a7cf",
-    "keyword_comparator/__init__.py": "420ef8a8674e1d607d84b46bfe47bb96c46b95373df544a63c7125044043124f",
+    "keyword_comparator/__init__.py": "f02bd0ec27526fb8f17df23bd73521ddd38a793762a0342f4444b995a86666eb",
     "keyword_comparator/__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
     "requirements.txt": "9496f35bfb77a09409fe2f5940e2246902e9a5ce6e107d4049deadd3da90f68a"
   },
